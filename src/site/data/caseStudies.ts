@@ -46,6 +46,7 @@ const PLATFORMS: Record<string, string> = {
   'saml-sso': 'web, android and ios',
   'rag-gemini': 'ios and cloud',
   'movement-age': 'android',
+  anti: 'macos',
   'milo-mission-control': 'web and serverless',
   'neetcode-redesign': 'web',
   sipt: 'ios and android',

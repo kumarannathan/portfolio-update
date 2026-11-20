@@ -10,6 +10,7 @@ import toshiLogo from '../assets/toshi-logo.svg';
 import countertopLogo from '../assets/countertop-logo.png';
 import lumenLogo from '../assets/lumen-logo.png';
 import miloLogo from '../assets/milo-logo.png';
+import antiLogo from '../assets/anti-logo.png';
 import './About.css';
 
 /** Product marks shown beside a project name. */
@@ -17,6 +18,7 @@ const LOGOS: Record<string, string> = {
   toshi: toshiLogo,
   countertop: countertopLogo,
   lumen: lumenLogo,
+  anti: antiLogo,
   'milo-mission-control': miloLogo
 };
 
@@ -34,7 +36,7 @@ const WORK_IDS = [
 ];
 
 /** Built for myself, on my own time. Shown as favorites, and again in the list. */
-const FAVORITE_IDS = ['milo-mission-control', 'lumen', 'countertop'];
+const FAVORITE_IDS = ['anti', 'milo-mission-control', 'lumen', 'countertop'];
 
 const byIds = (ids: string[]) =>
   ids.map((id) => ALL_WORK.find((w) => w.id === id)).filter((w): w is WorkItem => Boolean(w));
@@ -42,6 +44,7 @@ const byIds = (ids: string[]) =>
 const FAVORITES = byIds(FAVORITE_IDS);
 /** One short line each; the full blurb is on the product page. */
 const FAVORITE_LINES: Record<string, string> = {
+  anti: 'a calm little browser',
   'milo-mission-control': 'agents that do outbound',
   lumen: 'a light meter for film',
   countertop: 'downloads, put away'

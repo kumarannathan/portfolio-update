@@ -92,6 +92,28 @@ export const PROJECTS: ProjectEntry[] = [
       'I used one sample deal the whole way through (a 2026 Subaru BRZ tS at $34,990, $499 doc fee, $399 protection, 5.90% APR over 72 months) so every tool had to agree. when the gemini call flakes, it retries once and falls over to a backup model — a paste should not die on a 503.'
   },
   {
+    id: 'anti',
+    title: 'Anti',
+    roleTag: 'macOS',
+    technologies: ['Electron', 'JavaScript', 'Swift'],
+    summary: 'A calm little browser for the Mac. Tabs in a sidebar, spaces, and two pages side by side.',
+    metaLine: '2026 • Electron, JavaScript, Swift',
+    cover: '/projects/anti/main.jpg',
+    link: 'https://kumarannathan.github.io/Anti/',
+    description:
+      'A lightweight Arc-style browser for the Mac. Tabs live in a sidebar, each part of your day gets its own space, and two pages fit side by side. It leaves out the rest: no AI, no notes, no boosts.',
+    highlights: [
+      'Sidebar tabs: favorites, pinned tabs and folders for each space, with today\'s tabs underneath. folders nest and take a colour.',
+      'Spaces: each one has its own theme and its own profile, so work and personal logins stay apart. a two-finger swipe moves between them.',
+      'Split view: drag a tab onto the page you are reading and the two sit side by side or stacked.',
+      'Getting around: a command bar for tabs and addresses, and a Ctrl+Tab switcher that shows page previews, most recent first.',
+      'Ad blocking: built in, with a switch for the site you are on.',
+      'Moving in: imports spaces, tabs and passwords from Arc, Chrome and Safari.'
+    ],
+    detailText:
+      'In beta, macOS 11 or later, Apple silicon and Intel. it is not notarized yet, so the first launch takes a trip through System Settings.'
+  },
+  {
     id: 'milo-mission-control',
     title: 'Milo',
     roleTag: 'Agents',
