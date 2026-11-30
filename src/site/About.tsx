@@ -49,12 +49,38 @@ const FAVORITE_LINES: Record<string, string> = {
   lumen: 'a light meter for film',
   countertop: 'downloads, put away'
 };
-/** Where each one runs, shown in the card footer. */
-const FAVORITE_PLATFORMS: Record<string, string> = {
-  anti: 'macOS',
-  'milo-mission-control': 'Web · macOS soon',
-  lumen: 'iOS',
-  countertop: 'macOS'
+/** Platform marks for the card footer. */
+type Platform = 'macos' | 'ios' | 'web';
+const PLATFORM_LABEL: Record<Platform, string> = { macos: 'macOS', ios: 'iOS', web: 'Web' };
+const PlatformIcon: React.FC<{ p: Platform }> = ({ p }) => (
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    {p === 'macos' && (
+      <>
+        <rect x="4" y="5" width="16" height="11" rx="1.5" />
+        <path d="M2 19h20" />
+      </>
+    )}
+    {p === 'ios' && (
+      <>
+        <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+        <path d="M11 18.5h2" />
+      </>
+    )}
+    {p === 'web' && (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+      </>
+    )}
+  </svg>
+);
+
+/** Where each one runs. `soon` marks a platform that isn't out yet. */
+const FAVORITE_PLATFORMS: Record<string, { p: Platform; soon?: boolean }[]> = {
+  anti: [{ p: 'macos' }],
+  'milo-mission-control': [{ p: 'web' }, { p: 'macos', soon: true }],
+  lumen: [{ p: 'ios' }],
+  countertop: [{ p: 'macos' }]
 };
 const WORK = byIds([...FAVORITE_IDS, ...WORK_IDS]);
 
@@ -183,7 +209,18 @@ const About: React.FC = () => {
                     <span className="fav__name">{item.title}</span>
                     <span className="fav__blurb">{FAVORITE_LINES[item.id] ?? item.blurb}</span>
                   </span>
-                  {FAVORITE_PLATFORMS[item.id] && <span className="fav__foot">{FAVORITE_PLATFORMS[item.id]}</span>}
+                  {FAVORITE_PLATFORMS[item.id] && (
+                    <span className="fav__foot">
+                      {FAVORITE_PLATFORMS[item.id].map(({ p, soon }) => {
+                        const label = `${PLATFORM_LABEL[p]}${soon ? ' (coming soon)' : ''}`;
+                        return (
+                          <span key={p} className={`fav__plat${soon ? ' fav__plat--soon' : ''}`} title={label} aria-label={label} role="img">
+                            <PlatformIcon p={p} />
+                          </span>
+                        );
+                      })}
+                    </span>
+                  )}
                 </a>
                 {item.github && (
                   <a className="fav__gh" href={item.github} target="_blank" rel="noreferrer" aria-label={`${item.title} source on GitHub`} title="Source on GitHub">
