@@ -49,6 +49,13 @@ const FAVORITE_LINES: Record<string, string> = {
   lumen: 'a light meter for film',
   countertop: 'downloads, put away'
 };
+/** Where each one runs, shown in the card footer. */
+const FAVORITE_PLATFORMS: Record<string, string> = {
+  anti: 'macOS',
+  'milo-mission-control': 'Web · macOS soon',
+  lumen: 'iOS',
+  countertop: 'macOS'
+};
 const WORK = byIds([...FAVORITE_IDS, ...WORK_IDS]);
 
 /** A name on the left, a year or a link on the right, a dashed rule between. */
@@ -176,6 +183,7 @@ const About: React.FC = () => {
                     <span className="fav__name">{item.title}</span>
                     <span className="fav__blurb">{FAVORITE_LINES[item.id] ?? item.blurb}</span>
                   </span>
+                  {FAVORITE_PLATFORMS[item.id] && <span className="fav__foot">{FAVORITE_PLATFORMS[item.id]}</span>}
                 </a>
                 {item.github && (
                   <a className="fav__gh" href={item.github} target="_blank" rel="noreferrer" aria-label={`${item.title} source on GitHub`} title="Source on GitHub">
