@@ -111,7 +111,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Moving in: imports spaces, tabs and passwords from Arc, Chrome and Safari.'
     ],
     detailText:
-      'In beta, macOS 11 or later, Apple silicon and Intel. it is not notarized yet, so the first launch takes a trip through System Settings.'
+      'In beta, macOS 11 or later, Apple silicon and Intel. signed and notarized, so it opens like any other app.'
   },
   {
     id: 'milo-mission-control',
