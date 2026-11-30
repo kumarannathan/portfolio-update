@@ -113,7 +113,7 @@ const About: React.FC = () => {
         <header className="intro">
           <img className="intro__avatar" src={`${process.env.PUBLIC_URL || ''}/me.jpg`} alt="Kumaran Nathan" />
           <h1 className="intro__head">
-            Software engineer, product builder &amp; occasional fish keeper.
+            Software engineer, product builder &amp; occasional aquascaper.
           </h1>
           <p className="intro__body">
             hey! i'm kumaran. i graduated from the university of michigan in 2025, where i studied computer science. i
